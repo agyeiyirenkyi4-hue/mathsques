@@ -136,8 +136,8 @@ function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function question(text, answer) {
-  return { text, answer };
+function question(text, answer, explanation) {
+  return { text, answer, explanation };
 }
 
 function makeQuestion(topicKey) {
@@ -152,101 +152,132 @@ function makeQuestion(topicKey) {
     case "number": {
       a = randomInt(10 * scale, 40 * scale);
       b = randomInt(2 * scale, 15 * scale);
-      if (Math.random() < 0.5) return question(`${a} + ${b} = ?`, a + b);
+      if (Math.random() < 0.5) return question(`${a} + ${b} = ?`, a + b, `Add the two numbers: ${a} + ${b} = ${a + b}.`);
       if (b > a) [a, b] = [b, a];
-      return question(`${a} − ${b} = ?`, a - b);
+      return question(`${a} − ${b} = ?`, a - b, `Subtract ${b} from ${a}: ${a} − ${b} = ${a - b}.`);
     }
     case "fractions": {
       if (Math.random() < 0.5) {
         const denominator = randomInt(4, 12);
         const numerator = randomInt(1, denominator - 1);
         const multiplier = randomInt(2, 5);
-        return question(`What is ${numerator}/${denominator} of ${denominator * multiplier}?`, numerator * multiplier);
+        return question(
+          `What is ${numerator}/${denominator} of ${denominator * multiplier}?`,
+          numerator * multiplier,
+          `Divide ${denominator * multiplier} by ${denominator} to find 1/${denominator}: ${multiplier}. Then multiply by ${numerator}: ${multiplier} × ${numerator} = ${numerator * multiplier}.`
+        );
       }
       const percent = randomInt(1, 9) * 10;
       const base = randomInt(2, 20) * 10;
-      return question(`${percent}% of ${base} = ?`, percent * base / 100);
+      return question(`${percent}% of ${base} = ?`, percent * base / 100, `${percent}% means ${percent}/100. Calculate ${base} × ${percent}/100 = ${percent * base / 100}.`);
     }
     case "ratio": {
       a = randomInt(1, 5);
       b = randomInt(2, 6);
       c = randomInt(4, 12);
-      return question(`Share ${c * (a + b)} in the ratio ${a}:${b}. What is the larger share?`, c * Math.max(a, b));
+      return question(
+        `Share ${c * (a + b)} in the ratio ${a}:${b}. What is the larger share?`,
+        c * Math.max(a, b),
+        `There are ${a + b} ratio parts, so each part is ${c * (a + b)} ÷ ${a + b} = ${c}. The larger ratio part is ${Math.max(a, b)}, so its share is ${Math.max(a, b)} × ${c} = ${c * Math.max(a, b)}.`
+      );
     }
     case "algebra": {
       a = randomInt(2, 12 + scale);
       b = randomInt(2, 15 * scale);
       c = a * b;
-      return question(`Solve for x: ${a}x = ${c}`, b);
+      return question(`Solve for x: ${a}x = ${c}`, b, `Divide both sides by ${a}: x = ${c} ÷ ${a} = ${b}.`);
     }
     case "geometry": {
       if (Math.random() < 0.5) {
         a = randomInt(30, 120);
         b = randomInt(20, 150 - a);
-        return question(`Two angles in a triangle are ${a}° and ${b}°. What is the third angle?`, 180 - a - b);
+        return question(
+          `Two angles in a triangle are ${a}° and ${b}°. What is the third angle?`,
+          180 - a - b,
+          `Angles in a triangle add to 180°. Subtract the known angles: 180° − ${a}° − ${b}° = ${180 - a - b}°.`
+        );
       }
       a = randomInt(30, 160);
-      return question(`An angle on a straight line is ${a}°. What is the other angle?`, 180 - a);
+      return question(`An angle on a straight line is ${a}°. What is the other angle?`, 180 - a, `Angles on a straight line add to 180°. So 180° − ${a}° = ${180 - a}°.`);
     }
     case "measurement": {
       a = randomInt(3, 20);
       b = randomInt(3, 15);
-      if (Math.random() < 0.5) return question(`Find the area of a rectangle ${a} cm by ${b} cm.`, a * b);
-      return question(`Find the perimeter of a rectangle ${a} cm by ${b} cm.`, 2 * (a + b));
+      if (Math.random() < 0.5) return question(`Find the area of a rectangle ${a} cm by ${b} cm.`, a * b, `Area = length × width, so ${a} × ${b} = ${a * b} cm².`);
+      return question(`Find the perimeter of a rectangle ${a} cm by ${b} cm.`, 2 * (a + b), `Perimeter = 2 × (length + width), so 2 × (${a} + ${b}) = ${2 * (a + b)} cm.`);
     }
     case "statistics": {
       a = randomInt(2, 12);
       b = randomInt(3, 15);
       c = randomInt(1, 10);
       const d = randomInt(2, 12);
-      return question(`Find the mean of ${a}, ${b}, ${c}, and ${d}.`, (a + b + c + d) / 4);
+      return question(
+        `Find the mean of ${a}, ${b}, ${c}, and ${d}.`,
+        (a + b + c + d) / 4,
+        `Add the values and divide by how many there are: (${a} + ${b} + ${c} + ${d}) ÷ 4 = ${(a + b + c + d) / 4}.`
+      );
     }
     case "probability": {
       a = randomInt(2, 6);
       b = randomInt(2, 8);
       c = randomInt(2, 10);
-      return question(`A bag has ${a} red and ${b} blue counters. How many red counters are expected in ${c * (a + b)} draws with replacement?`, c * a);
+      return question(
+        `A bag has ${a} red and ${b} blue counters. How many red counters are expected in ${c * (a + b)} draws with replacement?`,
+        c * a,
+        `The chance of red is ${a}/${a + b}. Multiply by the number of draws: ${c * (a + b)} × ${a}/${a + b} = ${c * a} red counters.`
+      );
     }
     case "sets": {
       a = randomInt(12, 35);
       b = randomInt(10, 30);
       c = randomInt(3, Math.min(a, b, 10));
-      return question(`Set A has ${a} elements and set B has ${b}. If ${c} are in both, how many are in A ∪ B?`, a + b - c);
+      return question(
+        `Set A has ${a} elements and set B has ${b}. If ${c} are in both, how many are in A ∪ B?`,
+        a + b - c,
+        `Add both set sizes, then subtract the ${c} shared elements once so they are not counted twice: ${a} + ${b} − ${c} = ${a + b - c}.`
+      );
     }
     case "indices": {
       a = randomInt(2, shs ? 5 : 4);
       b = randomInt(2, shs ? 4 : 3);
-      return question(`Evaluate ${a}^${b}.`, a ** b);
+      return question(`Evaluate ${a}^${b}.`, a ** b, `${a}^${b} means multiply ${a} by itself ${b} times: ${Array(b).fill(a).join(" × ")} = ${a ** b}.`);
     }
     case "functions": {
       a = randomInt(2, 6 + year);
       b = randomInt(1, 10);
       c = randomInt(1, 8);
-      return question(`If f(x) = ${a}x + ${b}, what is f(${c})?`, a * c + b);
+      return question(`If f(x) = ${a}x + ${b}, what is f(${c})?`, a * c + b, `Substitute ${c} for x: f(${c}) = ${a} × ${c} + ${b} = ${a * c} + ${b} = ${a * c + b}.`);
     }
     case "sequences": {
       a = randomInt(2, 10);
       b = randomInt(2, 8);
-      c = randomInt(3, 6);
-      return question(`What is the next term? ${a}, ${a + b}, ${a + 2 * b}, …`, a + c * b);
+      return question(
+        `What is the next term? ${a}, ${a + b}, ${a + 2 * b}, …`,
+        a + 3 * b,
+        `The sequence increases by ${b} each time. Add ${b} to the last term: ${a + 2 * b} + ${b} = ${a + 3 * b}.`
+      );
     }
     case "coordinate": {
       a = randomInt(-8, 8);
       b = randomInt(-8, 8);
       c = randomInt(2, 10);
-      return question(`What is the x-coordinate of the midpoint of (${a}, ${b}) and (${a + 2 * c}, ${b + 4})?`, a + c);
+      return question(
+        `What is the x-coordinate of the midpoint of (${a}, ${b}) and (${a + 2 * c}, ${b + 4})?`,
+        a + c,
+        `Average the x-coordinates: (${a} + ${a + 2 * c}) ÷ 2 = ${a + c}.`
+      );
     }
     case "trigonometry": {
       const values = [
-        { text: "What is sin 30°?", answer: 0.5 },
-        { text: "What is cos 60°?", answer: 0.5 },
-        { text: "What is tan 45°?", answer: 1 },
-        { text: "What is sin 90°?", answer: 1 },
+        { text: "What is sin 30°?", answer: 0.5, explanation: "From the special-angle ratios, sin 30° = 1/2." },
+        { text: "What is cos 60°?", answer: 0.5, explanation: "From the special-angle ratios, cos 60° = 1/2." },
+        { text: "What is tan 45°?", answer: 1, explanation: "tan θ = opposite ÷ adjacent. At 45°, those sides are equal, so tan 45° = 1." },
+        { text: "What is sin 90°?", answer: 1, explanation: "From the special-angle ratios, sin 90° = 1." },
       ];
       return values[randomInt(0, values.length - 1)];
     }
     default:
-      return question("What is 12 + 8?", 20);
+      return question("What is 12 + 8?", 20, "Add the two numbers: 12 + 8 = 20.");
   }
 }
 
@@ -289,6 +320,8 @@ function renderQuestion() {
   $("#progress-fill").style.width = `${((questionIndex + 1) / total) * 100}%`;
   $("#feedback").textContent = "";
   $("#feedback").className = "feedback";
+  $("#answer-explanation").hidden = true;
+  $("#explanation-text").textContent = "";
   $("#next-question").hidden = true;
   const grid = $("#answers-grid");
   grid.replaceChildren();
@@ -318,6 +351,8 @@ function chooseAnswer(button, choice) {
   const feedback = $("#feedback");
   feedback.textContent = correct ? "That’s right — nice work!" : `Not quite. The answer is ${questions[questionIndex].answer}.`;
   feedback.classList.add(correct ? "is-correct" : "is-incorrect");
+  $("#explanation-text").textContent = questions[questionIndex].explanation;
+  $("#answer-explanation").hidden = false;
   $("#current-score").textContent = String(score);
   if (settings.sounds) playAnswerSound(correct);
   $("#next-question").hidden = false;

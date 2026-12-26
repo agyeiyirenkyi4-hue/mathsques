@@ -121,6 +121,9 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
 .answer-button.incorrect { border-color: #ff778266; background: #de536b1c; color: #ff9ba5; }
 .feedback { min-height: 22px; margin: 14px 0 0; text-align: center; color: #9aa6be; font-size: 12px; }
 .feedback.is-correct { color: #74e1b4; } .feedback.is-incorrect { color: #ff9ba5; }
+.answer-explanation { margin-top: 9px; padding: 11px 13px; border: 1px solid #6ca3ff35; border-radius: 10px; background: #4c8dff0d; color: #bac9e2; font-size: 11px; line-height: 1.55; }
+.answer-explanation strong { display: block; margin-bottom: 3px; color: #8fbdff; font-size: 10px; letter-spacing: .35px; }
+.answer-explanation p { margin: 0; }
 .next-button { align-self: center; margin-top: 3px; }
 .result-screen { padding: 15px 0 0; text-align: center; }
 .result-icon { display: grid; place-items: center; width: 70px; height: 70px; margin: 0 auto 22px; border: 1px solid #ffc96b30; border-radius: 23px; background: #ffc96b12; font-size: 30px; }
