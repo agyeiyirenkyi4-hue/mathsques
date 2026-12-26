@@ -1,6 +1,6 @@
 # Maths Ques
 
-A responsive multiple-choice maths game with JHS and SHS year groups and topic-based practice.
+A responsive multiple-choice maths game with JHS and SHS year groups, topic-based practice, and worked answer hints. Topics include bearings for JHS 2-3 and bearings and vectors for SHS 1-3.
 
 ## Play locally
 

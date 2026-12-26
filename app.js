@@ -36,15 +36,36 @@ const topicCatalog = {
   sequences: { title: "Sequences & series", detail: "Patterns and arithmetic sequences", icon: "…" },
   coordinate: { title: "Coordinate geometry", detail: "Coordinates, gradients and distance", icon: "⌖" },
   trigonometry: { title: "Geometry & trigonometry", detail: "Angles, shapes and right triangles", icon: "∠" },
+  bearings: { title: "Bearings", detail: "Three-figure bearings and direction", icon: "↗" },
+  vectors: { title: "Vectors", detail: "Vector notation and operations", icon: "→" },
+};
+
+const topicHints = {
+  number: "Choose addition or subtraction, then work carefully with the two numbers.",
+  fractions: "For a fraction of an amount, divide by the denominator first. For a percentage, use the percentage over 100.",
+  ratio: "Add the ratio parts to find the total number of equal shares.",
+  algebra: "Use the inverse operation to get x by itself.",
+  geometry: "A triangle has 180° in total. Angles on a straight line also add up to 180°.",
+  measurement: "Area uses length × width. Perimeter is the distance around the shape.",
+  statistics: "To find the mean, add all the values and divide by how many values there are.",
+  probability: "Find the fraction of outcomes that are red, then multiply by the number of draws.",
+  sets: "For a union, add the two set sizes and subtract the elements counted in both.",
+  indices: "An index tells you how many times to multiply the base by itself.",
+  functions: "Substitute the given input value everywhere you see x.",
+  sequences: "Compare consecutive terms to find the amount being added each time.",
+  coordinate: "The midpoint's x-coordinate is the average of the two x-coordinates.",
+  trigonometry: "Recall the exact trigonometric ratios for the special angles 30°, 45°, and 60°.",
+  bearings: "Bearings are measured clockwise from north and written using three digits. A reverse bearing differs by 180°.",
+  vectors: "Add or subtract vectors one coordinate at a time. For a magnitude, use a² + b² = c².",
 };
 
 const topicsByGrade = {
   "jhs-1": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "statistics"],
-  "jhs-2": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics"],
-  "jhs-3": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics"],
-  "shs-1": ["sets", "indices", "algebra", "functions", "geometry", "trigonometry", "statistics", "probability"],
-  "shs-2": ["sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability"],
-  "shs-3": ["sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability"],
+  "jhs-2": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics", "bearings"],
+  "jhs-3": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics", "bearings"],
+  "shs-1": ["sets", "indices", "algebra", "functions", "geometry", "trigonometry", "statistics", "probability", "bearings", "vectors"],
+  "shs-2": ["sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability", "bearings", "vectors"],
+  "shs-3": ["sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability", "bearings", "vectors"],
 };
 
 function loadSettings() {
@@ -137,7 +158,7 @@ function randomInt(min, max) {
 }
 
 function question(text, answer, explanation) {
-  return { text, answer, explanation };
+  return { text, answer, explanation, hint: topicHints[settings.topic] };
 }
 
 function makeQuestion(topicKey) {
@@ -274,7 +295,48 @@ function makeQuestion(topicKey) {
         { text: "What is tan 45°?", answer: 1, explanation: "tan θ = opposite ÷ adjacent. At 45°, those sides are equal, so tan 45° = 1." },
         { text: "What is sin 90°?", answer: 1, explanation: "From the special-angle ratios, sin 90° = 1." },
       ];
-      return values[randomInt(0, values.length - 1)];
+      return { ...values[randomInt(0, values.length - 1)], hint: topicHints.trigonometry };
+    }
+    case "bearings": {
+      const bearing = randomInt(0, 359);
+      if (Math.random() < 0.5) {
+        const reverse = (bearing + 180) % 360;
+        return question(
+          `The bearing of B from A is ${String(bearing).padStart(3, "0")}°. What is the bearing of A from B?`,
+          reverse,
+          `A reverse bearing is 180° in the opposite direction. ${bearing < 180 ? `${bearing}° + 180°` : `${bearing}° − 180°`} = ${reverse}°.`
+        );
+      }
+      const turn = randomInt(20, 150);
+      const turned = (bearing + turn) % 360;
+      return question(
+        `A ship is heading ${String(bearing).padStart(3, "0")}° and turns ${turn}° clockwise. What is its new bearing?`,
+        turned,
+        `Add the clockwise turn to the current bearing: ${bearing}° + ${turn}° = ${bearing + turn}°. Bearings go from 000° to 359°, so the new bearing is ${turned}°.`
+      );
+    }
+    case "vectors": {
+      if (Math.random() < 0.7) {
+        a = randomInt(-9, 9);
+        b = randomInt(-9, 9);
+        c = randomInt(-9, 9);
+        const d = randomInt(-9, 9);
+        const add = Math.random() < 0.5;
+        const sign = add ? "+" : "−";
+        const second = add ? b + d : b - d;
+        return question(
+          `If u = (${a}, ${b}) and v = (${c}, ${d}), what is the second component of u ${sign} v?`,
+          second,
+          `Work with the second components only: ${b} ${sign} (${d}) = ${second}.`
+        );
+      }
+      const triples = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [6, 8, 10]];
+      const [x, y, magnitude] = triples[randomInt(0, triples.length - 1)];
+      return question(
+        `What is the magnitude of the vector (${x}, ${y})?`,
+        magnitude,
+        `Use the magnitude formula √(x² + y²): √(${x}² + ${y}²) = √(${x * x} + ${y * y}) = ${magnitude}.`
+      );
     }
     default:
       return question("What is 12 + 8?", 20, "Add the two numbers: 12 + 8 = 20.");
@@ -320,8 +382,8 @@ function renderQuestion() {
   $("#progress-fill").style.width = `${((questionIndex + 1) / total) * 100}%`;
   $("#feedback").textContent = "";
   $("#feedback").className = "feedback";
-  $("#answer-explanation").hidden = true;
-  $("#explanation-text").textContent = "";
+  $("#explanation-label").textContent = "Hint";
+  $("#explanation-text").textContent = current.hint || topicHints[settings.topic] || "Work through the question one step at a time.";
   $("#next-question").hidden = true;
   const grid = $("#answers-grid");
   grid.replaceChildren();
@@ -351,8 +413,8 @@ function chooseAnswer(button, choice) {
   const feedback = $("#feedback");
   feedback.textContent = correct ? "That’s right — nice work!" : `Not quite. The answer is ${questions[questionIndex].answer}.`;
   feedback.classList.add(correct ? "is-correct" : "is-incorrect");
+  $("#explanation-label").textContent = "How to solve it";
   $("#explanation-text").textContent = questions[questionIndex].explanation;
-  $("#answer-explanation").hidden = false;
   $("#current-score").textContent = String(score);
   if (settings.sounds) playAnswerSound(correct);
   $("#next-question").hidden = false;
