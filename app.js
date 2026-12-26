@@ -61,11 +61,11 @@ const topicHints = {
 
 const topicsByGrade = {
   "jhs-1": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "statistics"],
-  "jhs-2": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics", "bearings"],
-  "jhs-3": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics", "bearings"],
-  "shs-1": ["sets", "indices", "algebra", "functions", "geometry", "trigonometry", "statistics", "probability", "bearings", "vectors"],
-  "shs-2": ["sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability", "bearings", "vectors"],
-  "shs-3": ["sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability", "bearings", "vectors"],
+  "jhs-2": ["bearings", "number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics"],
+  "jhs-3": ["bearings", "number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics"],
+  "shs-1": ["vectors", "bearings", "sets", "indices", "algebra", "functions", "geometry", "trigonometry", "statistics", "probability"],
+  "shs-2": ["vectors", "bearings", "sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability"],
+  "shs-3": ["vectors", "bearings", "sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability"],
 };
 
 function loadSettings() {
