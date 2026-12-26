@@ -57,8 +57,22 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
 .primary-button:hover { background: linear-gradient(105deg, #4688ff, #609dff); box-shadow: 0 10px 32px #3479ed55; transform: translateY(-1px); }
 .start-button { width: 100%; }
 .start-button span, .next-button span { font-size: 19px; font-weight: 400; }
-.small-note { margin: 16px 0 0; text-align: center; color: #7e8ba5; font-size: 10px; }
-.small-note span { color: #78aaff; margin-right: 4px; }
+.welcome-screen { padding-top: 4px; }
+.welcome-logo { display: flex; align-items: center; gap: 14px; margin: 0 0 32px; animation: logo-arrive .7s cubic-bezier(.2,.75,.25,1) both; }
+.welcome-logo-mark { display: grid; place-items: center; width: 68px; height: 68px; border: 1px solid #61a0ff82; border-radius: 21px; color: #b1d0ff; background: linear-gradient(145deg, #3478ed45, #192a4b); box-shadow: 0 8px 30px #3479ed2c, inset 0 1px #ffffff30; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 40px; font-weight: 700; }
+.welcome-logo-name { color: #eff4ff; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 27px; font-weight: 600; letter-spacing: -1.1px; }
+.welcome-logo-name strong { color: #74acff; font-weight: 700; }
+.welcome-screen .eyebrow { animation: copy-arrive .45s .18s both; }
+.welcome-screen h1, .welcome-screen .intro-copy { animation: copy-arrive .5s .24s both; }
+.welcome-screen .start-button { animation: copy-arrive .5s .4s both; }
+@keyframes logo-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes copy-arrive {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .selection-screen { padding-bottom: 3px; }
 .back-button { margin: -16px 0 27px; padding: 5px 0; border: 0; color: #9fb6df; background: transparent; cursor: pointer; font-size: 12px; }
 .back-button:hover { color: #fff; }
@@ -166,5 +180,5 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
   .level-card { padding: 9px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0ms !important; }
 }
