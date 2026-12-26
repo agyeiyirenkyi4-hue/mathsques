@@ -417,7 +417,7 @@ function playAnswerSound(correct) {
 }
 
 function syncSettingsControls() {
-  $("#question-count").value = ["5", "10", "15"].includes(String(settings.questionCount))
+  $("#question-count").value = ["5", "10", "15", "20"].includes(String(settings.questionCount))
     ? String(settings.questionCount)
     : "10";
   $("#music-toggle").checked = Boolean(settings.music);
