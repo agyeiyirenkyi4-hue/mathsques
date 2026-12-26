@@ -353,7 +353,7 @@ function getAudioContext() {
   return audioContext;
 }
 
-function playTone(frequency, startTime, duration, volume, waveform = "sine") {
+function playTone(frequency, startTime, duration, volume, waveform = "sine", destination) {
   const context = getAudioContext();
   if (!context) return;
   const oscillator = context.createOscillator();
@@ -364,7 +364,7 @@ function playTone(frequency, startTime, duration, volume, waveform = "sine") {
   gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, volume), startTime + 0.04);
   gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
   oscillator.connect(gain);
-  gain.connect(musicGain || context.destination);
+  gain.connect(destination || context.destination);
   oscillator.start(startTime);
   oscillator.stop(startTime + duration + 0.03);
 }
@@ -373,18 +373,29 @@ function startMusic() {
   const context = getAudioContext();
   if (!context || musicTimer) return;
   musicGain = context.createGain();
-  musicGain.gain.value = Number(settings.volume) / 100 * 0.16;
+  musicGain.gain.value = Number(settings.volume) / 100 * 0.3;
   musicGain.connect(context.destination);
-  const melody = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 392, 349.23];
+  const melody = [523.25, 392, 440, 392, 349.23, 392, 329.63, 392, 523.25, 440, 392, 349.23, 440, 392, 349.23, 329.63];
+  const chords = [
+    [130.81, 164.81, 196],
+    [110, 130.81, 164.81],
+    [87.31, 130.81, 174.61],
+    [98, 146.83, 196],
+  ];
   const playNote = () => {
     const now = context.currentTime;
     const note = melody[musicStep % melody.length];
-    playTone(note, now, 0.72, 0.17);
-    if (musicStep % 4 === 0) playTone(note / 2, now, 1.35, 0.12);
+    playTone(note, now, 0.52, 0.22, "sine", musicGain);
+    if (musicStep % 4 === 0) {
+      const chord = chords[Math.floor(musicStep / 4) % chords.length];
+      chord.forEach((frequency, index) => {
+        playTone(frequency, now, 1.85, index === 0 ? 0.15 : 0.065, "triangle", musicGain);
+      });
+    }
     musicStep += 1;
   };
   playNote();
-  musicTimer = window.setInterval(playNote, 760);
+  musicTimer = window.setInterval(playNote, 480);
 }
 
 function stopMusic() {
@@ -436,7 +447,7 @@ $("#music-toggle").addEventListener("change", (event) => {
 });
 $("#music-volume").addEventListener("input", (event) => {
   settings.volume = Number(event.target.value);
-  if (musicGain && audioContext) musicGain.gain.setTargetAtTime(settings.volume / 100 * 0.16, audioContext.currentTime, 0.08);
+  if (musicGain && audioContext) musicGain.gain.setTargetAtTime(settings.volume / 100 * 0.3, audioContext.currentTime, 0.08);
   saveSettings();
 });
 $("#sound-toggle").addEventListener("change", (event) => {
