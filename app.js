@@ -3,10 +3,13 @@
 const $ = (selector) => document.querySelector(selector);
 const screens = {
   welcome: $("#welcome-screen"),
+  class: $("#class-screen"),
+  grade: $("#grade-screen"),
+  topics: $("#topics-screen"),
   quiz: $("#quiz-screen"),
   result: $("#result-screen"),
 };
-const defaults = { level: "medium", questionCount: 10, music: true, volume: 25, sounds: true };
+const defaults = { questionCount: 10, music: true, volume: 25, sounds: true };
 const saved = loadSettings();
 let settings = { ...defaults, ...saved };
 let questions = [];
@@ -17,6 +20,32 @@ let audioContext;
 let musicTimer;
 let musicGain;
 let musicStep = 0;
+
+const topicCatalog = {
+  number: { title: "Number operations", detail: "Whole numbers and integers", icon: "＋" },
+  fractions: { title: "Fractions & decimals", detail: "Fractions, decimals and percentages", icon: "½" },
+  ratio: { title: "Ratio & proportion", detail: "Ratios, rates and sharing", icon: "∶" },
+  algebra: { title: "Algebra", detail: "Expressions and equations", icon: "x" },
+  geometry: { title: "Geometry", detail: "Angles, shapes and lines", icon: "△" },
+  measurement: { title: "Measurement", detail: "Perimeter, area and volume", icon: "↔" },
+  statistics: { title: "Statistics", detail: "Data, averages and charts", icon: "▥" },
+  probability: { title: "Probability", detail: "Chance and likelihood", icon: "◉" },
+  sets: { title: "Sets", detail: "Elements, subsets and Venn diagrams", icon: "∩" },
+  indices: { title: "Number & indices", detail: "Number systems, powers and roots", icon: "x²" },
+  functions: { title: "Algebra & functions", detail: "Equations, expressions and graphs", icon: "ƒ" },
+  sequences: { title: "Sequences & series", detail: "Patterns and arithmetic sequences", icon: "…" },
+  coordinate: { title: "Coordinate geometry", detail: "Coordinates, gradients and distance", icon: "⌖" },
+  trigonometry: { title: "Geometry & trigonometry", detail: "Angles, shapes and right triangles", icon: "∠" },
+};
+
+const topicsByGrade = {
+  "jhs-1": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "statistics"],
+  "jhs-2": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics"],
+  "jhs-3": ["number", "fractions", "ratio", "algebra", "geometry", "measurement", "probability", "statistics"],
+  "shs-1": ["sets", "indices", "algebra", "functions", "geometry", "trigonometry", "statistics", "probability"],
+  "shs-2": ["sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability"],
+  "shs-3": ["sets", "indices", "algebra", "functions", "sequences", "coordinate", "trigonometry", "statistics", "probability"],
+};
 
 function loadSettings() {
   try {
@@ -38,77 +67,193 @@ function showScreen(name) {
   }
 }
 
-function selectLevel(level) {
-  settings.level = level;
-  document.querySelectorAll(".level-card").forEach((button) => {
-    const selected = button.dataset.level === level;
-    button.classList.toggle("selected", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-  $("#footer-level").textContent = `${level.toUpperCase()} MODE`;
+function schoolLabel(schoolClass = settings.schoolClass) {
+  return schoolClass === "shs" ? "SHS" : "JHS";
+}
+
+function gradeLabel(grade = settings.grade) {
+  if (!grade) return "";
+  const [schoolClass, year] = grade.split("-");
+  return `${schoolLabel(schoolClass)} ${year}`;
+}
+
+function updateFooter() {
+  const pieces = [];
+  if (settings.grade) pieces.push(gradeLabel().toUpperCase());
+  if (settings.topic) pieces.push(topicCatalog[settings.topic]?.title.toUpperCase());
+  $("#footer-level").textContent = pieces.join(" · ") || "CHOOSE A TOPIC";
+}
+
+function selectClass(schoolClass) {
+  settings.schoolClass = schoolClass;
+  settings.grade = "";
+  settings.topic = "";
+  $("#grade-class-label").textContent = schoolLabel(schoolClass);
+  renderGrades(schoolClass);
+  updateFooter();
   saveSettings();
+  showScreen("grade");
+}
+
+function renderGrades(schoolClass) {
+  const picker = $("#grade-picker");
+  picker.replaceChildren();
+  for (const year of [1, 2, 3]) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "grade-card";
+    button.innerHTML = `<span class="grade-card-label">${schoolLabel(schoolClass)} ${year}</span><span class="grade-card-detail">Year ${year}</span><span class="grade-card-arrow" aria-hidden="true">→</span>`;
+    button.addEventListener("click", () => selectGrade(`${schoolClass}-${year}`));
+    picker.append(button);
+  }
+}
+
+function selectGrade(grade) {
+  settings.grade = grade;
+  settings.topic = "";
+  $("#topics-grade-label").textContent = gradeLabel(grade);
+  renderTopics(grade);
+  updateFooter();
+  saveSettings();
+  showScreen("topics");
+}
+
+function renderTopics(grade) {
+  const grid = $("#topic-grid");
+  grid.replaceChildren();
+  for (const key of topicsByGrade[grade]) {
+    const topic = topicCatalog[key];
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "topic-card";
+    button.innerHTML = `<span class="topic-icon" aria-hidden="true">${topic.icon}</span><span class="topic-title">${topic.title}</span><span class="topic-detail">${topic.detail}</span><span class="topic-arrow" aria-hidden="true">→</span>`;
+    button.addEventListener("click", () => startGame(key));
+    grid.append(button);
+  }
 }
 
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function makeQuestion(level) {
-  let a;
-  let b;
-  let answer;
-  let symbol;
-  if (level === "easy") {
-    a = randomInt(1, 20);
-    b = randomInt(1, 20);
-    if (Math.random() < 0.3) {
-      if (b > a) [a, b] = [b, a];
-      symbol = "−";
-      answer = a - b;
-    } else {
-      symbol = "+";
-      answer = a + b;
-    }
-  } else if (level === "medium") {
-    const operation = randomInt(0, 3);
-    if (operation === 0) {
-      a = randomInt(10, 99); b = randomInt(10, 99); symbol = "+"; answer = a + b;
-    } else if (operation === 1) {
-      a = randomInt(25, 150); b = randomInt(5, a); symbol = "−"; answer = a - b;
-    } else if (operation === 2) {
-      a = randomInt(2, 12); b = randomInt(2, 12); symbol = "×"; answer = a * b;
-    } else {
-      b = randomInt(2, 12); answer = randomInt(2, 12); a = b * answer; symbol = "÷";
-    }
-  } else {
-    const operation = randomInt(0, 3);
-    if (operation === 0) {
-      a = randomInt(12, 30); b = randomInt(12, 30); const c = randomInt(2, 20);
-      symbol = ""; answer = a + b * c;
-      return { text: `${a} + ${b} × ${c} = ?`, answer };
-    } else if (operation === 1) {
-      a = randomInt(12, 30); b = randomInt(2, 15); symbol = "×"; answer = a * b;
-    } else if (operation === 2) {
-      b = randomInt(3, 15); answer = randomInt(10, 25); a = b * answer; symbol = "÷";
-    } else {
-      a = randomInt(150, 500); b = randomInt(25, a - 1); symbol = "−"; answer = a - b;
-    }
-  }
-  return { text: `${a} ${symbol} ${b} = ?`, answer };
+function question(text, answer) {
+  return { text, answer };
 }
 
-function buildQuestions() {
+function makeQuestion(topicKey) {
+  const year = Number(settings.grade?.split("-")[1] || 1);
+  const shs = settings.schoolClass === "shs";
+  const scale = shs ? year + 2 : year;
+  let a;
+  let b;
+  let c;
+
+  switch (topicKey) {
+    case "number": {
+      a = randomInt(10 * scale, 40 * scale);
+      b = randomInt(2 * scale, 15 * scale);
+      if (Math.random() < 0.5) return question(`${a} + ${b} = ?`, a + b);
+      if (b > a) [a, b] = [b, a];
+      return question(`${a} − ${b} = ?`, a - b);
+    }
+    case "fractions": {
+      if (Math.random() < 0.5) {
+        const denominator = randomInt(4, 12);
+        const numerator = randomInt(1, denominator - 1);
+        const multiplier = randomInt(2, 5);
+        return question(`What is ${numerator}/${denominator} of ${denominator * multiplier}?`, numerator * multiplier);
+      }
+      const percent = randomInt(1, 9) * 10;
+      const base = randomInt(2, 20) * 10;
+      return question(`${percent}% of ${base} = ?`, percent * base / 100);
+    }
+    case "ratio": {
+      a = randomInt(1, 5);
+      b = randomInt(2, 6);
+      c = randomInt(4, 12);
+      return question(`Share ${c * (a + b)} in the ratio ${a}:${b}. What is the larger share?`, c * Math.max(a, b));
+    }
+    case "algebra": {
+      a = randomInt(2, 12 + scale);
+      b = randomInt(2, 15 * scale);
+      c = a * b;
+      return question(`Solve for x: ${a}x = ${c}`, b);
+    }
+    case "geometry": {
+      if (Math.random() < 0.5) {
+        a = randomInt(30, 120);
+        b = randomInt(20, 150 - a);
+        return question(`Two angles in a triangle are ${a}° and ${b}°. What is the third angle?`, 180 - a - b);
+      }
+      a = randomInt(30, 160);
+      return question(`An angle on a straight line is ${a}°. What is the other angle?`, 180 - a);
+    }
+    case "measurement": {
+      a = randomInt(3, 20);
+      b = randomInt(3, 15);
+      if (Math.random() < 0.5) return question(`Find the area of a rectangle ${a} cm by ${b} cm.`, a * b);
+      return question(`Find the perimeter of a rectangle ${a} cm by ${b} cm.`, 2 * (a + b));
+    }
+    case "statistics": {
+      a = randomInt(2, 12);
+      b = randomInt(3, 15);
+      c = randomInt(1, 10);
+      const d = randomInt(2, 12);
+      return question(`Find the mean of ${a}, ${b}, ${c}, and ${d}.`, (a + b + c + d) / 4);
+    }
+    case "probability": {
+      a = randomInt(2, 6);
+      b = randomInt(2, 8);
+      c = randomInt(2, 10);
+      return question(`A bag has ${a} red and ${b} blue counters. How many red counters are expected in ${c * (a + b)} draws with replacement?`, c * a);
+    }
+    case "sets": {
+      a = randomInt(12, 35);
+      b = randomInt(10, 30);
+      c = randomInt(3, Math.min(a, b, 10));
+      return question(`Set A has ${a} elements and set B has ${b}. If ${c} are in both, how many are in A ∪ B?`, a + b - c);
+    }
+    case "indices": {
+      a = randomInt(2, shs ? 5 : 4);
+      b = randomInt(2, shs ? 4 : 3);
+      return question(`Evaluate ${a}^${b}.`, a ** b);
+    }
+    case "functions": {
+      a = randomInt(2, 6 + year);
+      b = randomInt(1, 10);
+      c = randomInt(1, 8);
+      return question(`If f(x) = ${a}x + ${b}, what is f(${c})?`, a * c + b);
+    }
+    case "sequences": {
+      a = randomInt(2, 10);
+      b = randomInt(2, 8);
+      c = randomInt(3, 6);
+      return question(`What is the next term? ${a}, ${a + b}, ${a + 2 * b}, …`, a + c * b);
+    }
+    case "coordinate": {
+      a = randomInt(-8, 8);
+      b = randomInt(-8, 8);
+      c = randomInt(2, 10);
+      return question(`What is the x-coordinate of the midpoint of (${a}, ${b}) and (${a + 2 * c}, ${b + 4})?`, a + c);
+    }
+    case "trigonometry": {
+      const values = [
+        { text: "What is sin 30°?", answer: 0.5 },
+        { text: "What is cos 60°?", answer: 0.5 },
+        { text: "What is tan 45°?", answer: 1 },
+        { text: "What is sin 90°?", answer: 1 },
+      ];
+      return values[randomInt(0, values.length - 1)];
+    }
+    default:
+      return question("What is 12 + 8?", 20);
+  }
+}
+
+function buildQuestions(topicKey) {
   const count = Number(settings.questionCount);
   const next = [];
-  for (let i = 0; i < count; i += 1) {
-    let question;
-    let attempts = 0;
-    do {
-      question = makeQuestion(settings.level);
-      attempts += 1;
-    } while (next.some((item) => item.text === question.text) && attempts < 20);
-    next.push(question);
-  }
+  for (let i = 0; i < count; i += 1) next.push(makeQuestion(topicKey));
   return next;
 }
 
@@ -116,26 +261,38 @@ function makeChoices(answer) {
   const choices = new Set([answer]);
   while (choices.size < 4) {
     const offset = randomInt(1, Math.max(5, Math.ceil(Math.abs(answer) * 0.2)));
-    const candidate = answer + (Math.random() < 0.5 ? offset : -offset);
-    choices.add(candidate);
+    choices.add(answer + (Math.random() < 0.5 ? offset : -offset));
   }
   return [...choices].sort(() => Math.random() - 0.5);
 }
 
+function startGame(topicKey) {
+  settings.topic = topicKey;
+  saveSettings();
+  updateFooter();
+  questions = buildQuestions(topicKey);
+  questionIndex = 0;
+  score = 0;
+  showScreen("quiz");
+  renderQuestion();
+  if (settings.music) startMusic();
+}
+
 function renderQuestion() {
   answered = false;
-  const question = questions[questionIndex];
+  const current = questions[questionIndex];
   const total = questions.length;
   $("#round-label").textContent = `QUESTION ${questionIndex + 1} OF ${total}`;
   $("#current-score").textContent = String(score);
-  $("#question-text").textContent = question.text;
+  $("#question-hint").textContent = `${gradeLabel()} · ${topicCatalog[settings.topic].title}`;
+  $("#question-text").textContent = current.text;
   $("#progress-fill").style.width = `${((questionIndex + 1) / total) * 100}%`;
   $("#feedback").textContent = "";
   $("#feedback").className = "feedback";
   $("#next-question").hidden = true;
   const grid = $("#answers-grid");
   grid.replaceChildren();
-  makeChoices(question.answer).forEach((choice) => {
+  makeChoices(current.answer).forEach((choice) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "answer-button";
@@ -143,15 +300,6 @@ function renderQuestion() {
     button.addEventListener("click", () => chooseAnswer(button, choice));
     grid.append(button);
   });
-}
-
-function startGame() {
-  questions = buildQuestions();
-  questionIndex = 0;
-  score = 0;
-  showScreen("quiz");
-  renderQuestion();
-  if (settings.music) startMusic();
 }
 
 function chooseAnswer(button, choice) {
@@ -179,11 +327,8 @@ function chooseAnswer(button, choice) {
 
 function nextQuestion() {
   questionIndex += 1;
-  if (questionIndex >= questions.length) {
-    finishGame();
-  } else {
-    renderQuestion();
-  }
+  if (questionIndex >= questions.length) finishGame();
+  else renderQuestion();
 }
 
 function finishGame() {
@@ -194,7 +339,7 @@ function finishGame() {
   $("#best-score").textContent = String(best);
   $("#result-score").textContent = `${score}/${questions.length}`;
   $("#result-percent").textContent = `${percent}%`;
-  $("#result-copy").textContent = `You got ${score} out of ${questions.length} questions right.`;
+  $("#result-copy").textContent = `You got ${score} out of ${questions.length} questions right in ${topicCatalog[settings.topic].title}.`;
   $("#result-title").textContent = percent === 100 ? "Perfect score!" : percent >= 70 ? "Brilliant work!" : percent >= 40 ? "Nice effort!" : "Keep practising!";
   $("#result-icon").textContent = percent === 100 ? "🏆" : percent >= 70 ? "✨" : "💪";
   showScreen("result");
@@ -261,21 +406,27 @@ function playAnswerSound(correct) {
 }
 
 function syncSettingsControls() {
-  $("#question-count").value = String(settings.questionCount);
+  $("#question-count").value = ["5", "10", "15"].includes(String(settings.questionCount))
+    ? String(settings.questionCount)
+    : "10";
   $("#music-toggle").checked = Boolean(settings.music);
-  $("#music-volume").value = String(settings.volume);
+  $("#music-volume").value = String(Math.min(100, Math.max(0, Number(settings.volume) || 0)));
   $("#sound-toggle").checked = Boolean(settings.sounds);
   $("#volume-setting").hidden = !settings.music;
 }
 
-document.querySelectorAll(".level-card").forEach((button) => {
-  button.addEventListener("click", () => selectLevel(button.dataset.level));
+$("#start-game").addEventListener("click", () => showScreen("class"));
+$("#class-screen").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-class]");
+  if (button) selectClass(button.dataset.class);
 });
-$("#start-game").addEventListener("click", startGame);
-$("#play-again").addEventListener("click", startGame);
 $("#next-question").addEventListener("click", nextQuestion);
-$("#change-level").addEventListener("click", () => showScreen("welcome"));
+$("#play-again").addEventListener("click", () => startGame(settings.topic));
+$("#change-level").addEventListener("click", () => showScreen("topics"));
 $("#settings-open").addEventListener("click", () => $("#settings-dialog").showModal());
+document.querySelectorAll("[data-back]").forEach((button) => {
+  button.addEventListener("click", () => showScreen(button.dataset.back));
+});
 $("#music-toggle").addEventListener("change", (event) => {
   settings.music = event.target.checked;
   $("#volume-setting").hidden = !settings.music;
@@ -300,6 +451,6 @@ $("#settings-dialog").addEventListener("click", (event) => {
   if (event.target === $("#settings-dialog")) $("#settings-dialog").close();
 });
 
-selectLevel(settings.level);
+updateFooter();
 syncSettingsControls();
 $("#best-score").textContent = localStorage.getItem("mathsques-best") || "0";

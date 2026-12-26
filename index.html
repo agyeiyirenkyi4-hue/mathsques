@@ -40,28 +40,48 @@
         <div class="screen active" id="welcome-screen">
           <div class="eyebrow"><span class="sparkle">✦</span> YOUR DAILY BRAIN BOOST</div>
           <h1>Make numbers<br />your <span class="text-gradient">superpower.</span></h1>
-          <p class="intro-copy">A little practice goes a long way. Choose your level and take on a quick maths challenge.</p>
-          <div class="level-picker" role="group" aria-label="Choose difficulty">
-            <button class="level-card" data-level="easy" type="button">
-              <span class="level-icon easy-icon">☀</span>
-              <span class="level-name">Easy</span>
-              <span class="level-detail">Warm up</span>
-            </button>
-            <button class="level-card selected" data-level="medium" type="button">
-              <span class="level-icon medium-icon">◈</span>
-              <span class="level-name">Medium</span>
-              <span class="level-detail">Get thinking</span>
-            </button>
-            <button class="level-card" data-level="hard" type="button">
-              <span class="level-icon hard-icon">⚡</span>
-              <span class="level-name">Hard</span>
-              <span class="level-detail">Go all in</span>
-            </button>
-          </div>
+          <p class="intro-copy">Choose your school level, pick a maths topic, and practise one question at a time.</p>
           <button class="primary-button start-button" id="start-game" type="button">
             Let’s play <span aria-hidden="true">→</span>
           </button>
           <p class="small-note"><span aria-hidden="true">♫</span> A little background music is ready when you are</p>
+        </div>
+
+        <div class="screen selection-screen" id="class-screen" hidden>
+          <button class="back-button" data-back="welcome" type="button">← Back</button>
+          <p class="eyebrow"><span class="sparkle">✦</span> STEP 1 OF 3</p>
+          <h2 class="selection-title">Which school level<br />are you in?</h2>
+          <p class="intro-copy">Choose your class to see maths topics for your level.</p>
+          <div class="class-picker" role="group" aria-label="Choose school level">
+            <button class="class-card" data-class="jhs" type="button">
+              <span class="class-card-icon">J</span>
+              <span class="class-card-title">Junior High School</span>
+              <span class="class-card-subtitle">JHS 1 · JHS 2 · JHS 3</span>
+              <span class="class-card-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="class-card" data-class="shs" type="button">
+              <span class="class-card-icon shs-icon">S</span>
+              <span class="class-card-title">Senior High School</span>
+              <span class="class-card-subtitle">SHS 1 · SHS 2 · SHS 3</span>
+              <span class="class-card-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="screen selection-screen" id="grade-screen" hidden>
+          <button class="back-button" data-back="class" type="button">← Back</button>
+          <p class="eyebrow"><span class="sparkle">✦</span> STEP 2 OF 3 · <span id="grade-class-label">JHS</span></p>
+          <h2 class="selection-title">Choose your<br />year group.</h2>
+          <p class="intro-copy">We’ll show topics to practise for your year.</p>
+          <div class="grade-picker" id="grade-picker" role="group" aria-label="Choose year group"></div>
+        </div>
+
+        <div class="screen selection-screen topics-screen" id="topics-screen" hidden>
+          <button class="back-button" data-back="grade" type="button">← Back</button>
+          <p class="eyebrow"><span class="sparkle">✦</span> STEP 3 OF 3 · <span id="topics-grade-label">JHS 1</span></p>
+          <h2 class="selection-title">What would you<br />like to practise?</h2>
+          <p class="intro-copy">Pick a topic to start a quick multiple-choice challenge.</p>
+          <div class="topic-grid" id="topic-grid" role="group" aria-label="Choose a maths topic"></div>
         </div>
 
         <div class="screen quiz-screen" id="quiz-screen" hidden>
@@ -71,7 +91,7 @@
           </div>
           <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
           <div class="question-area">
-            <p class="question-hint">Solve this one</p>
+            <p class="question-hint" id="question-hint">Solve this one</p>
             <h2 id="question-text">12 + 8 = ?</h2>
           </div>
           <div class="answers-grid" id="answers-grid" role="group" aria-label="Answer choices"></div>
@@ -93,14 +113,14 @@
           <button class="primary-button start-button" id="play-again" type="button">
             Play again <span aria-hidden="true">↻</span>
           </button>
-          <button class="text-button" id="change-level" type="button">Choose another level</button>
+          <button class="text-button" id="change-level" type="button">Choose another topic</button>
         </div>
       </section>
 
       <footer class="footer">
         <span>Small steps. Sharp minds.</span>
         <span class="footer-dot">●</span>
-        <span id="footer-level">MEDIUM MODE</span>
+        <span id="footer-level">CHOOSE A TOPIC</span>
       </footer>
     </main>
 

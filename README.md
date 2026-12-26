@@ -1,6 +1,6 @@
 # Maths Ques
 
-A small, responsive multiple-choice maths game with easy, medium, and hard challenges.
+A responsive multiple-choice maths game with JHS and SHS year groups and topic-based practice.
 
 ## Play locally
 
@@ -12,4 +12,4 @@ python3 -m http.server 8000
 
 Then visit <http://localhost:8000>.
 
-Use the settings button to choose the number of questions and toggle background music, music volume, and answer sounds. Music is generated in the browser and starts after the player presses **Let's play**, so it does not require an audio download or autoplay permission.
+Select **Let's play**, choose JHS or SHS, pick your year group, and then choose a maths topic. Use the settings button to choose the number of questions and toggle background music, music volume, and answer sounds. Music is generated in the browser and starts after you begin a topic, so it does not require an audio download or autoplay permission.
