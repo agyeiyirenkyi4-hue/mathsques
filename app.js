@@ -9,7 +9,7 @@ const screens = {
   quiz: $("#quiz-screen"),
   result: $("#result-screen"),
 };
-const defaults = { questionCount: 10, music: true, volume: 25, sounds: true };
+const defaults = { questionCount: 10, music: true, volume: 40, sounds: true };
 const saved = loadSettings();
 let settings = { ...defaults, ...saved };
 let questions = [];
@@ -314,6 +314,7 @@ function chooseAnswer(button, choice) {
     }
   });
   if (!correct) button.classList.add("incorrect");
+  if (!correct && "vibrate" in navigator) navigator.vibrate([250, 80, 250]);
   const feedback = $("#feedback");
   feedback.textContent = correct ? "That’s right — nice work!" : `Not quite. The answer is ${questions[questionIndex].answer}.`;
   feedback.classList.add(correct ? "is-correct" : "is-incorrect");
@@ -373,7 +374,7 @@ function startMusic() {
   const context = getAudioContext();
   if (!context || musicTimer) return;
   musicGain = context.createGain();
-  musicGain.gain.value = Number(settings.volume) / 100 * 0.3;
+  musicGain.gain.value = Number(settings.volume) / 100 * 0.38;
   musicGain.connect(context.destination);
   const melody = [523.25, 392, 440, 392, 349.23, 392, 329.63, 392, 523.25, 440, 392, 349.23, 440, 392, 349.23, 329.63];
   const chords = [
@@ -447,7 +448,7 @@ $("#music-toggle").addEventListener("change", (event) => {
 });
 $("#music-volume").addEventListener("input", (event) => {
   settings.volume = Number(event.target.value);
-  if (musicGain && audioContext) musicGain.gain.setTargetAtTime(settings.volume / 100 * 0.3, audioContext.currentTime, 0.08);
+  if (musicGain && audioContext) musicGain.gain.setTargetAtTime(settings.volume / 100 * 0.38, audioContext.currentTime, 0.08);
   saveSettings();
 });
 $("#sound-toggle").addEventListener("change", (event) => {
