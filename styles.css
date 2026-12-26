@@ -65,6 +65,7 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
 .welcome-screen .eyebrow { animation: copy-arrive .45s .18s both; }
 .welcome-screen h1, .welcome-screen .intro-copy { animation: copy-arrive .5s .24s both; }
 .welcome-screen .start-button { animation: copy-arrive .5s .4s both; }
+.developer-credit { margin: 13px 0 0; color: #8998b3; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .25px; animation: copy-arrive .5s .52s both; }
 @keyframes logo-arrive {
   from { opacity: 0; transform: translateY(12px) scale(.9); }
   to { opacity: 1; transform: translateY(0) scale(1); }

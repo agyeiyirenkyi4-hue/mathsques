@@ -314,7 +314,7 @@ function chooseAnswer(button, choice) {
     }
   });
   if (!correct) button.classList.add("incorrect");
-  if (!correct && "vibrate" in navigator) navigator.vibrate([250, 80, 250]);
+  if (!correct && "vibrate" in navigator) navigator.vibrate([400, 120, 400, 120, 400]);
   const feedback = $("#feedback");
   feedback.textContent = correct ? "That’s right — nice work!" : `Not quite. The answer is ${questions[questionIndex].answer}.`;
   feedback.classList.add(correct ? "is-correct" : "is-incorrect");
