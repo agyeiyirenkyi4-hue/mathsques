@@ -9,6 +9,9 @@ const screens = {
   quiz: $("#quiz-screen"),
   result: $("#result-screen"),
 };
+$("#brand-splash").addEventListener("animationend", (event) => {
+  if (event.animationName === "splash-exit") event.currentTarget.remove();
+});
 const defaults = { questionCount: 10, music: true, volume: 40, sounds: true };
 const saved = loadSettings();
 let settings = { ...defaults, ...saved };
