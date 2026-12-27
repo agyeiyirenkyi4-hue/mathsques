@@ -96,7 +96,7 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
 .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; max-height: 345px; overflow-y: auto; padding: 2px 3px 5px 0; scrollbar-color: #36557e transparent; scrollbar-width: thin; }
 .topic-card { position: relative; min-height: 108px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 6px; padding: 14px; border: 1px solid #ffffff15; border-radius: 12px; background: #ffffff05; cursor: pointer; text-align: left; transition: .2s ease; }
 .topic-icon { color: #80b2ff; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 17px; font-weight: 700; }
-.topic-title { padding-right: 12px; color: #f4f7ff; font-size: 16px; font-weight: 900; line-height: 1.2; letter-spacing: .1px; }
+.topic-title { padding-right: 12px; color: #f4f7ff; font-size: 16px; font-weight: 900; line-height: 1.2; letter-spacing: .5px; text-transform: uppercase; }
 .topic-detail { color: #aab6cc; font-size: 9px; font-weight: 700; line-height: 1.3; }
 .topic-arrow { position: absolute; top: 11px; right: 11px; color: #779dd7; font-size: 13px; }
 .footer { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 22px 0 26px; color: #68738b; font-size: 10px; letter-spacing: .3px; }
