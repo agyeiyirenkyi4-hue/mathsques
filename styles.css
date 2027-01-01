@@ -24,7 +24,7 @@ button { color: inherit; }
 .ambient { position: fixed; z-index: -1; width: 380px; height: 380px; border-radius: 50%; filter: blur(110px); opacity: .14; pointer-events: none; }
 .ambient-one { top: 5%; left: 8%; background: #1264ff; }
 .ambient-two { right: 4%; bottom: 3%; background: #2448ff; opacity: .1; }
-.brand-splash { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at 50% 43%, #111b32 0, #080d1a 54%, #060a14 100%); animation: splash-exit 22.5s ease-in-out forwards; }
+.brand-splash { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at 50% 43%, #111b32 0, #080d1a 54%, #060a14 100%); animation: splash-exit 13.4s ease-in-out forwards; }
 .splash-logo { display: flex; align-items: center; gap: 17px; animation: splash-logo-enter .75s cubic-bezier(.2,.75,.25,1) both; }
 .splash-logo-mark { display: grid; place-items: center; width: 82px; height: 82px; border: 1px solid #78aeffb0; border-radius: 25px; color: #d4e5ff; background: linear-gradient(145deg, #438aff63, #192a4b); box-shadow: 0 0 38px #3479ed62, inset 0 1px #ffffff4a; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 49px; font-weight: 800; }
 .splash-logo-name { color: #f4f7ff; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: clamp(34px, 8vw, 46px); font-weight: 700; letter-spacing: -1.8px; }
@@ -112,6 +112,26 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
 .footer { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 22px 0 26px; color: #68738b; font-size: 10px; letter-spacing: .3px; }
 .footer-dot { color: #4f8eff; font-size: 7px; }
 .footer span:last-child { color: #8999b7; font-size: 9px; letter-spacing: 1px; }
+.footer-link { color: #9eb5dc; text-decoration: none; }
+.footer-link:hover { color: #fff; text-decoration: underline; }
+.legal-shell { width: min(100% - 32px, 900px); }
+.legal-home-link { color: #a9c5f3; font-size: 13px; font-weight: 700; text-decoration: none; }
+.legal-home-link:hover { color: #fff; }
+.legal-card { margin: 0 auto 20px; padding: clamp(24px, 5vw, 52px); border: 1px solid #ffffff15; border-radius: 24px; background: linear-gradient(145deg, rgba(20,29,51,.97), rgba(12,19,35,.97)); box-shadow: 0 30px 100px #0007, inset 0 1px #ffffff08; }
+.legal-eyebrow { margin: 0 0 10px; color: #78aeff; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.legal-title { margin: 0; color: #f4f6fc; font-size: clamp(34px, 7vw, 52px); letter-spacing: -1.8px; line-height: 1.08; }
+.legal-updated { margin: 14px 0 28px; color: #9aa8c2; font-size: 13px; }
+.legal-intro { margin: 0 0 34px; padding: 17px 19px; border: 1px solid #6ca3ff35; border-radius: 13px; background: #4c8dff0d; color: #c4d2e8; font-size: 14px; line-height: 1.7; }
+.legal-section { padding-top: 25px; border-top: 1px solid #ffffff12; }
+.legal-section + .legal-section { margin-top: 24px; }
+.legal-section h2 { margin: 0 0 12px; color: #eaf1ff; font-size: 21px; letter-spacing: -.4px; }
+.legal-section h3 { margin: 19px 0 6px; color: #c8d8f3; font-size: 15px; }
+.legal-section p, .legal-section li { color: #aebbd2; font-size: 14px; line-height: 1.75; }
+.legal-section p { margin: 0 0 12px; }
+.legal-section ul { margin: 8px 0 14px; padding-left: 22px; }
+.legal-section li + li { margin-top: 6px; }
+.legal-section a { color: #8db9ff; }
+.legal-footer-note { margin: 25px 0 0; color: #7f8ba4; font-size: 12px; line-height: 1.7; }
 .quiz-screen { display: flex; min-height: 472px; flex-direction: column; }
 .quiz-topline { display: flex; align-items: center; justify-content: space-between; }
 .round-label { color: #91a0bb; letter-spacing: 1.5px; font-size: 10px; font-weight: 700; }
@@ -215,5 +235,5 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0ms !important; }
-  .brand-splash { animation-duration: 22.5s !important; }
+  .brand-splash { animation-duration: 13.4s !important; }
 }
