@@ -24,15 +24,15 @@ button { color: inherit; }
 .ambient { position: fixed; z-index: -1; width: 380px; height: 380px; border-radius: 50%; filter: blur(110px); opacity: .14; pointer-events: none; }
 .ambient-one { top: 5%; left: 8%; background: #1264ff; }
 .ambient-two { right: 4%; bottom: 3%; background: #2448ff; opacity: .1; }
-.brand-splash { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at 50% 43%, #111b32 0, #080d1a 54%, #060a14 100%); animation: splash-exit 13.4s ease-in-out forwards; }
-.splash-logo { display: flex; align-items: center; gap: 17px; animation: splash-logo-enter .75s cubic-bezier(.2,.75,.25,1) both; }
+.brand-splash { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at 50% 43%, #111b32 0, #080d1a 54%, #060a14 100%); animation: splash-exit 1s ease-in-out forwards; }
+.splash-logo { display: flex; align-items: center; gap: 17px; animation: splash-logo-enter .42s cubic-bezier(.2,.75,.25,1) both; }
 .splash-logo-mark { display: grid; place-items: center; width: 82px; height: 82px; border: 1px solid #78aeffb0; border-radius: 25px; color: #d4e5ff; background: linear-gradient(145deg, #438aff63, #192a4b); box-shadow: 0 0 38px #3479ed62, inset 0 1px #ffffff4a; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 49px; font-weight: 800; }
 .splash-logo-name { color: #f4f7ff; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: clamp(34px, 8vw, 46px); font-weight: 700; letter-spacing: -1.8px; }
 .splash-logo-name strong { color: #78aeff; font-weight: 800; }
-.splash-tagline { color: #aab9d4; font-size: 12px; font-weight: 600; letter-spacing: 1.1px; animation: splash-tagline-enter .55s .35s both; }
+.splash-tagline { color: #aab9d4; font-size: 12px; font-weight: 600; letter-spacing: 1.1px; animation: splash-tagline-enter .3s .12s both; }
 @keyframes splash-logo-enter { from { opacity: 0; transform: translateY(12px) scale(.82); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes splash-tagline-enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes splash-exit { 0%, 90% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes splash-exit { 0%, 62% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
 .app-shell { width: min(100% - 40px, 1040px); min-height: 100vh; margin: 0 auto; display: flex; flex-direction: column; }
 .topbar { height: 92px; display: flex; justify-content: space-between; align-items: center; }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: #f2f5ff; font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-size: 19px; letter-spacing: -.6px; }
@@ -132,6 +132,30 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
 .legal-section li + li { margin-top: 6px; }
 .legal-section a { color: #8db9ff; }
 .legal-footer-note { margin: 25px 0 0; color: #7f8ba4; font-size: 12px; line-height: 1.7; }
+.legal-body { color-scheme: light; color: #202124; background: #f8f9fa; }
+.legal-body .topbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #dadce0; background: #f8f9faed; backdrop-filter: blur(12px); }
+.legal-body .brand { color: #202124; }
+.legal-body .brand strong, .legal-body .brand-mark { color: #1a73e8; }
+.legal-body .brand-mark { border-color: #d2e3fc; background: #e8f0fe; }
+.legal-body .legal-home-link { color: #1a73e8; }
+.legal-body .legal-home-link:hover { color: #174ea6; }
+.legal-body .legal-card { border-color: #e0e3e7; border-radius: 20px; background: #fff; box-shadow: 0 2px 8px #20212412; }
+.legal-body .legal-eyebrow { color: #1a73e8; }
+.legal-body .legal-title { color: #202124; }
+.legal-body .legal-updated { color: #5f6368; }
+.legal-body .legal-intro { border-color: #d2e3fc; background: #f1f5fe; color: #3c4043; }
+.legal-body .legal-nav { display: flex; flex-wrap: wrap; gap: 10px; margin: -12px 0 30px; }
+.legal-body .legal-nav a { padding: 9px 16px; border: 1px solid #dadce0; border-radius: 24px; color: #1a73e8; background: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+.legal-body .legal-nav a:hover { border-color: #aecbfa; background: #f1f5fe; }
+.legal-body .legal-section { border-color: #e0e3e7; scroll-margin-top: 110px; }
+.legal-body .legal-section h2 { color: #202124; }
+.legal-body .legal-section h3 { color: #3c4043; }
+.legal-body .legal-section p, .legal-body .legal-section li { color: #5f6368; }
+.legal-body .legal-section a { color: #1a73e8; }
+.legal-body .legal-footer-note { color: #5f6368; }
+.legal-body .footer { color: #5f6368; }
+.legal-body .footer-link { color: #1a73e8; }
+.legal-body .footer-link:hover { color: #174ea6; }
 .quiz-screen { display: flex; min-height: 472px; flex-direction: column; }
 .quiz-topline { display: flex; align-items: center; justify-content: space-between; }
 .round-label { color: #91a0bb; letter-spacing: 1.5px; font-size: 10px; font-weight: 700; }
@@ -235,5 +259,5 @@ h1 { margin-bottom: 17px; color: #f4f6fc; font-family: "Avenir Next", Avenir, "S
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0ms !important; }
-  .brand-splash { animation-duration: 13.4s !important; }
+  .brand-splash { animation-duration: 1s !important; }
 }
