@@ -1,4 +1,4 @@
-name: Deploy Maths Ques to GitHub Pages
+name: Deploy Math challenge quiz to GitHub Pages
 
 on:
   push:

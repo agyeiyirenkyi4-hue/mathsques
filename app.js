@@ -170,11 +170,17 @@ function renderTopics(grade) {
     const detail = document.createElement("span");
     detail.className = "topic-detail";
     detail.textContent = topic.detail;
+    const top = document.createElement("span");
+    top.className = "topic-card-top";
+    const access = document.createElement("span");
+    access.className = "topic-access-tag";
+    access.textContent = "FREE";
+    top.append(icon, access);
     const arrow = document.createElement("span");
     arrow.className = "topic-arrow";
     arrow.setAttribute("aria-hidden", "true");
     arrow.textContent = "→";
-    button.append(icon, title, detail, arrow);
+    button.append(top, title, detail, arrow);
     button.addEventListener("click", () => startGame(key));
     grid.append(button);
   }

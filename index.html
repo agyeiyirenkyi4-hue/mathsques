@@ -12,18 +12,18 @@
     />
     <meta
       name="description"
-      content="A quick, friendly maths challenge. Pick a level and see how many you can get right."
+      content="Math challenge quiz: practise free JHS and SHS maths with interactive questions, clear hints, and worked answers."
     />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23111b32'/%3E%3Ctext x='20' y='29' text-anchor='middle' font-family='sans-serif' font-size='27' fill='%2365a1ff'%3E%E2%88%91%3C/text%3E%3C/svg%3E" />
-    <title>Maths Ques — Play a quick challenge</title>
+    <title>Math challenge quiz — Free maths practice</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="brand-splash" id="brand-splash" role="status" aria-label="Maths Ques is loading">
+    <div class="brand-splash" id="brand-splash" role="status" aria-label="Math challenge quiz is loading">
       <div class="splash-logo">
         <span class="splash-logo-mark" aria-hidden="true">∑</span>
-        <span class="splash-logo-name">Maths <strong>Ques</strong></span>
+        <span class="splash-logo-name">Math <strong>challenge quiz</strong></span>
       </div>
       <span class="splash-tagline">Make numbers your superpower</span>
     </div>
@@ -31,9 +31,9 @@
     <div class="ambient ambient-two" aria-hidden="true"></div>
     <main class="app-shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Maths Ques home">
+        <a class="brand" href="./" aria-label="Math challenge quiz home">
           <span class="brand-mark" aria-hidden="true">∑</span>
-          <span>Maths <strong>Ques</strong></span>
+          <span>Math <strong>challenge quiz</strong></span>
         </a>
         <div class="topbar-actions">
           <div class="best-score" aria-label="Best score">
@@ -51,14 +51,18 @@
 
       <section class="game-card" aria-live="polite">
         <div class="screen active welcome-screen" id="welcome-screen">
-          <div class="welcome-logo" aria-label="Maths Ques">
+          <div class="welcome-logo" aria-label="Math challenge quiz">
             <span class="welcome-logo-mark" aria-hidden="true">∑</span>
-            <span class="welcome-logo-name">Maths <strong>Ques</strong></span>
+            <span class="welcome-logo-name">Math <strong>challenge quiz</strong></span>
           </div>
-          <div class="eyebrow"><span class="sparkle">✦</span> YOUR DAILY BRAIN BOOST</div>
-          <h1>Make numbers<br />your <span class="text-gradient">superpower.</span></h1>
+          <div class="eyebrow"><span class="sparkle">✦</span> FREE MATHS PRACTICE</div>
+          <h1>Build confidence<br />one <span class="text-gradient">challenge</span> at a time.</h1>
+          <p class="intro-copy">
+            Practise JHS and SHS maths by topic. Every free question includes a hint
+            and a worked explanation so you can learn from each answer.
+          </p>
           <button class="primary-button start-button" id="start-game" type="button">
-            Let’s play <span aria-hidden="true">→</span>
+            Start practising <span aria-hidden="true">→</span>
           </button>
           <p class="developer-credit">Developed by Agyei Yirennkyi</p>
         </div>
@@ -96,8 +100,15 @@
           <button class="back-button" data-back="grade" type="button"><span class="back-arrow" aria-hidden="true">←</span> Back</button>
           <p class="eyebrow"><span class="sparkle">✦</span> STEP 3 OF 3 · <span id="topics-grade-label">JHS 1</span></p>
           <h2 class="selection-title">What would you<br />like to practise?</h2>
-          <p class="intro-copy">Pick a topic to start a quick multiple-choice challenge.</p>
+          <p class="intro-copy">Pick a free topic to start a quick challenge. Each topic includes hints and worked answers.</p>
           <div class="topic-grid" id="topic-grid" role="group" aria-label="Choose a maths topic"></div>
+          <aside class="premium-promo" aria-label="Premium practice information">
+            <div>
+              <h3>Looking for a bigger challenge?</h3>
+              <p>Explore planned advanced topic packs. Premium checkout is not available yet.</p>
+            </div>
+            <a class="premium-link" href="premium.html">Explore premium</a>
+          </aside>
         </div>
 
         <div class="screen quiz-screen" id="quiz-screen" hidden>
@@ -141,7 +152,13 @@
         <span>Small steps. Sharp minds.</span>
         <span class="footer-dot">●</span>
         <span id="footer-level">CHOOSE A TOPIC</span>
-        <a class="footer-link" href="policies.html">Terms &amp; Privacy</a>
+        <nav class="footer-links" aria-label="Site information">
+          <a class="footer-link" href="about.html">About</a>
+          <a class="footer-link" href="study-guides.html">Math guides</a>
+          <a class="footer-link" href="premium.html">Premium</a>
+          <a class="footer-link" href="contact.html">Contact</a>
+          <a class="footer-link" href="policies.html">Terms &amp; Privacy</a>
+        </nav>
       </footer>
     </main>
 
