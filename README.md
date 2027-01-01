@@ -13,3 +13,7 @@ python3 -m http.server 8000
 Then visit <http://localhost:8000>.
 
 Select **Let's play**, choose JHS or SHS, pick your year group, and then choose a maths topic. Use the settings button to choose 5, 10, 15, or 20 questions and toggle background music, music volume, and answer sounds. Music is generated in the browser and starts after you begin a topic, so it does not require an audio download or autoplay permission.
+
+## Security
+
+This static site sets a restrictive Content Security Policy, limits browser permissions, and avoids injecting dynamic content as HTML. The Pages workflow uses pinned action revisions and minimal deployment permissions. The game has no server-side accounts or stored private data; GitHub Pages does not provide custom HTTP response headers or server-side abuse protection.

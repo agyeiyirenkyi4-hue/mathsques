@@ -126,7 +126,17 @@ function renderGrades(schoolClass) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "grade-card";
-    button.innerHTML = `<span class="grade-card-label">${schoolLabel(schoolClass)} ${year}</span><span class="grade-card-detail">Year ${year}</span><span class="grade-card-arrow" aria-hidden="true">→</span>`;
+    const label = document.createElement("span");
+    label.className = "grade-card-label";
+    label.textContent = `${schoolLabel(schoolClass)} ${year}`;
+    const detail = document.createElement("span");
+    detail.className = "grade-card-detail";
+    detail.textContent = `Year ${year}`;
+    const arrow = document.createElement("span");
+    arrow.className = "grade-card-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    button.append(label, detail, arrow);
     button.addEventListener("click", () => selectGrade(`${schoolClass}-${year}`));
     picker.append(button);
   }
@@ -150,7 +160,21 @@ function renderTopics(grade) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "topic-card";
-    button.innerHTML = `<span class="topic-icon" aria-hidden="true">${topic.icon}</span><span class="topic-title">${topic.title}</span><span class="topic-detail">${topic.detail}</span><span class="topic-arrow" aria-hidden="true">→</span>`;
+    const icon = document.createElement("span");
+    icon.className = "topic-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = topic.icon;
+    const title = document.createElement("span");
+    title.className = "topic-title";
+    title.textContent = topic.title;
+    const detail = document.createElement("span");
+    detail.className = "topic-detail";
+    detail.textContent = topic.detail;
+    const arrow = document.createElement("span");
+    arrow.className = "topic-arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = "→";
+    button.append(icon, title, detail, arrow);
     button.addEventListener("click", () => startGame(key));
     grid.append(button);
   }
@@ -382,7 +406,7 @@ function renderQuestion() {
   $("#current-score").textContent = String(score);
   $("#question-hint").textContent = `${gradeLabel()} · ${topicCatalog[settings.topic].title}`;
   $("#question-text").textContent = current.text;
-  $("#progress-fill").style.width = `${((questionIndex + 1) / total) * 100}%`;
+  $("#progress-fill").dataset.step = String(Math.ceil(((questionIndex + 1) / total) * 20));
   $("#feedback").textContent = "";
   $("#feedback").className = "feedback";
   $("#explanation-label").textContent = "Hint";
@@ -421,9 +445,9 @@ function chooseAnswer(button, choice) {
   $("#current-score").textContent = String(score);
   if (settings.sounds) playAnswerSound(correct);
   $("#next-question").hidden = false;
-  $("#next-question").innerHTML = questionIndex === questions.length - 1
-    ? 'See your results <span aria-hidden="true">→</span>'
-    : 'Next question <span aria-hidden="true">→</span>';
+  $("#next-question-label").textContent = questionIndex === questions.length - 1
+    ? "See your results"
+    : "Next question";
 }
 
 function nextQuestion() {

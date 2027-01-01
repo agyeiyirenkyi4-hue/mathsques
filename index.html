@@ -4,6 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080d1a" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"
+    />
     <meta
       name="description"
       content="A quick, friendly maths challenge. Pick a level and see how many you can get right."
@@ -59,7 +65,7 @@
         </div>
 
         <div class="screen selection-screen" id="class-screen" hidden>
-          <button class="back-button" data-back="welcome" type="button">← Back</button>
+          <button class="back-button" data-back="welcome" type="button"><span class="back-arrow" aria-hidden="true">←</span> Back</button>
           <p class="eyebrow"><span class="sparkle">✦</span> STEP 1 OF 3</p>
           <h2 class="selection-title">Which school level<br />are you in?</h2>
           <p class="intro-copy">Choose your class to see maths topics for your level.</p>
@@ -80,7 +86,7 @@
         </div>
 
         <div class="screen selection-screen" id="grade-screen" hidden>
-          <button class="back-button" data-back="class" type="button">← Back</button>
+          <button class="back-button" data-back="class" type="button"><span class="back-arrow" aria-hidden="true">←</span> Back</button>
           <p class="eyebrow"><span class="sparkle">✦</span> STEP 2 OF 3 · <span id="grade-class-label">JHS</span></p>
           <h2 class="selection-title">Choose your<br />year group.</h2>
           <p class="intro-copy">We’ll show topics to practise for your year.</p>
@@ -88,7 +94,7 @@
         </div>
 
         <div class="screen selection-screen topics-screen" id="topics-screen" hidden>
-          <button class="back-button" data-back="grade" type="button">← Back</button>
+          <button class="back-button" data-back="grade" type="button"><span class="back-arrow" aria-hidden="true">←</span> Back</button>
           <p class="eyebrow"><span class="sparkle">✦</span> STEP 3 OF 3 · <span id="topics-grade-label">JHS 1</span></p>
           <h2 class="selection-title">What would you<br />like to practise?</h2>
           <p class="intro-copy">Pick a topic to start a quick multiple-choice challenge.</p>
@@ -112,7 +118,7 @@
           </div>
           <p class="feedback" id="feedback" aria-live="polite"></p>
           <button class="primary-button next-button" id="next-question" type="button" hidden>
-            Next question <span aria-hidden="true">→</span>
+            <span id="next-question-label">Next question</span><span aria-hidden="true">→</span>
           </button>
         </div>
 
